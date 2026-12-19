@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/c/:code", "destination": "/confirmar/index.html" },
-    { "source": "/f/:code", "destination": "/ficha/index.html" }
+    { "source": "/c/:code", "destination": "/confirmar" },
+    { "source": "/f/:code", "destination": "/ficha" }
   ]
 }
