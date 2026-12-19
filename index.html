@@ -197,11 +197,11 @@ function drawPairs(){if(!pairs.length){$("#gal").innerHTML="";$("#galEmpty").hid
  $("#gal").innerHTML=pairs.map(p=>`<figure>${slider(p)}${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}</figure>`).join("");
  $$(".ba").forEach(el=>{const i=el.querySelector("input");i.oninput=()=>el.style.setProperty("--x",i.value+"%");io.observe(el)})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);loadPair(e.target)}}),{rootMargin:"300px"});
-async function loadPair(el){const id=el.dataset.pair;try{if(!cache[id]){const r=await fetch(SBR+"cleaning_gallery?select=kind,img&pair_id=eq."+encodeURIComponent(id),{headers:H});cache[id]=await r.json()}
+async function loadPair(el){const id=el.dataset.pair;try{if(!cache[id]){const r=await fetch(SBR+"cleaning_gallery?select=kind,img&img=neq.&pair_id=eq."+encodeURIComponent(id),{headers:H});cache[id]=await r.json()}
  for(const row of cache[id]){const im=el.querySelector(row.kind==="before"?".before":".after");if(im&&/^[A-Za-z0-9+/=]+$/.test(row.img))im.src="data:image/jpeg;base64,"+row.img}}catch(e){}el.classList.remove("loading")}
 async function load(){try{const r=await fetch(SBR+"cleaning_site?select=data&id=eq.1",{headers:H});const j=await r.json();S=j[0]?.data||null}catch(e){}
  if(!S)S={business:"Eli's Clean",services:[],extras:[],freq:{},cond:{},pet:0,cur:"$"};
- try{const r=await fetch(SBR+"cleaning_gallery?select=pair_id,kind,caption_pt,caption_en,sort,created_at&order=sort.asc,created_at.desc",{headers:H});const rows=await r.json();const m=new Map();
+ try{const r=await fetch(SBR+"cleaning_gallery?select=pair_id,kind,caption_pt,caption_en,sort,created_at&img=neq.&order=sort.asc,created_at.desc",{headers:H});const rows=await r.json();const m=new Map();
   (Array.isArray(rows)?rows:[]).forEach(x=>{if(!m.has(x.pair_id))m.set(x.pair_id,{id:x.pair_id,pt:x.caption_pt,en:x.caption_en,k:new Set()});m.get(x.pair_id).k.add(x.kind)});pairs=[...m.values()].filter(p=>p.k.has("before")&&p.k.has("after"))}catch(e){}
  applyLang()}
 $("#lpt").onclick=()=>{lang="pt";try{localStorage.setItem("ec.lang",lang)}catch(e){}applyLang()};
