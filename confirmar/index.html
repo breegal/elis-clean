@@ -65,7 +65,7 @@ const money=n=>(d?.c||"$")+Number(n||0).toLocaleString(l==="en"?"en-US":"pt-BR",
 const fd=s=>{if(!s)return"";const[y,m,dd]=s.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(l==="en"?"en-US":"pt-BR",{weekday:"long",day:"numeric",month:"long"})};
 const ft=s=>{if(!s)return"";const[h,m]=s.split(":").map(Number);return l==="en"?`${(h%12)||12}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`:s};
 const wa=txt=>d?.w?`https://wa.me/${encodeURIComponent(d.w)}?text=${encodeURIComponent(txt)}`:"";
-const key="ec:"+(d?.k||"");
+const key="ec:"+(d?.k||"")+":"+(d?.d||"")+":"+(d?.t||"");
 let past=null;try{past=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
 
 function main(){const rules=Array.isArray(d.r)?d.r:[];
