@@ -55,7 +55,10 @@ en:{hi:"Hi",lead:"Here's your estimate and cleaning date. If everything looks ri
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 let d=null;
-try{const raw=new URLSearchParams(location.hash.slice(1)).get("d");const b=atob(raw.replace(/-/g,"+").replace(/_/g,"/"));d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));if(!d||!d.j||!d.k)d=null}catch(e){d=null}
+try{const raw=new URLSearchParams(location.hash.slice(1)).get("d");if(raw){const b=atob(raw.replace(/-/g,"+").replace(/_/g,"/"));d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));if(!d||!d.j||!d.k)d=null}}catch(e){d=null}
+const CODE=(location.pathname.match(/\/c\/([A-Za-z0-9]{6,12})\/?$/)||[])[1]||(new URLSearchParams(location.search).get("c")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,12);
+async function boot(){if(!d&&CODE){try{const r=await fetch("https://rtsweonmrbsnbaatidls.supabase.co/rest/v1/rpc/get_cleaning_link",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({p_code:CODE})});const j=await r.json();if(j&&j.kind==="confirm"&&j.data&&j.data.j&&j.data.k)d=j.data}catch(e){}}start()}
+function start(){
 const l=d?.l==="en"?"en":"pt",T=W[l];document.documentElement.lang=l==="en"?"en":"pt-BR";
 if(d?.b){$("#biz").textContent=d.b;document.title=d.b+(l==="en"?" · Confirm cleaning":" · Confirmar limpeza")}
 const money=n=>(d?.c||"$")+Number(n||0).toLocaleString(l==="en"?"en-US":"pt-BR",{maximumFractionDigits:2});
@@ -91,6 +94,8 @@ function done(rec){const ok=rec.action==="confirm";const txt=ok?`${T.waOk} ${fd(
 
 if(!d)$("#view").innerHTML=`<div class="card"><p class="err" style="margin:0">${esc(W.pt.bad)}</p><p class="mute" style="margin:8px 0 0">${esc(W.en.bad)}</p></div>`;
 else if(past)done(past);else main();
+}
+boot();
 }
 </script>
 </body>
